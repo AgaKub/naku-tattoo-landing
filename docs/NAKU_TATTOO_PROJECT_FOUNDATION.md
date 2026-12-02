@@ -1,6 +1,6 @@
 # NAKU TATTOO — PROJECT FOUNDATION
 
-**Wersja** 1.0
+**Wersja** 1.1
 
 **Data** 02.12.2026
 
@@ -8,7 +8,7 @@
 
 **Repozytorium** `AgaKub/naku-tattoo-landing`
 
-**Podstawa** NAKU TATTOO — AS-IS AUDIT 1.0 oraz decyzje właścicielki projektu z 02.12.2026
+**Podstawa** NAKU TATTOO — AS-IS AUDIT 1.0, decyzje właścicielki projektu z 02.12.2026 oraz zatwierdzenie modelu LOCAL → GIT → LIVE
 
 ## 1. Cel i status
 
@@ -76,6 +76,23 @@ Przyjmujemy uniwersalne standardy wypracowane w NAKU SHOP. Zastosowanie reguł s
 | Test-before-deploy | Przed publikacją weryfikujemy zmieniane ścieżki, regresje i zatwierdzone kryteria odbioru. |
 | Backup and rollback | Przed wydaniem ustalamy punkt odniesienia i sposób przywrócenia kodu oraz każdej konfiguracji objętej zmianą. |
 | Clean Repository | Utrzymujemy czytelne repozytorium. Porządkowanie poprzedzamy inwentaryzacją, sprawdzeniem użycia i zatwierdzeniem zakresu. |
+
+### Model pracy i publikacji LOCAL → GIT → LIVE
+
+- **LOCAL** — rozwój i testowanie. Wersję ustalamy z lokalnego HEAD i stanu worktree. Utrzymujemy tylko gałęzie i worktree potrzebne do bieżącej pracy.
+- **GIT** — wersjonowanie i zatwierdzone checkpointy. Wersję ustalamy bezpośrednio ze zdalnej gałęzi przeznaczonej do wydania.
+- **LIVE** — niezależnie kontrolowana publikacja. Docelowo Auto-Deploy jest wyłączony. Wersję ustalamy ze źródła wdrożeniowego, które potwierdza SHA faktycznie opublikowanego wydania.
+
+Commit, push i wdrożenie wymagają osobnych, jawnych zgód. Przed publikacją porównujemy cały zakres od aktualnego LIVE do zatwierdzonego SHA w GIT. Wdrażamy dokładnie ten SHA, a po publikacji potwierdzamy wdrożoną wersję i działanie zmienionych ścieżek.
+
+Stan LOCAL, GIT i LIVE weryfikujemy niezależnie. Przy sprawdzeniu zapisujemy porównywane wersje, źródła odczytu i status:
+
+- `SYNC` — sprawdzane wersje są zgodne z zatwierdzonym punktem odniesienia.
+- `INTENTIONAL GAP` — potwierdzony i zaakceptowany odstęp, np. nowszy checkpoint w GIT oczekujący na publikację.
+- `DRIFT` — potwierdzona, nieuzgodniona rozbieżność. Wstrzymujemy wydanie do jej wyjaśnienia.
+- `UNKNOWN` — brakuje aktualnego dowodu potrzebnego do porównania.
+
+Dla statycznego wydania Astro przed publikacją potwierdzamy możliwość przywrócenia poprzedniego, sprawdzonego buildu lub jego odtworzenia z zapisanego SHA. Jeśli wydanie zmienia konfigurację publikacji poza Git, zachowujemy jej poprzednią wersję. Przywrócenie na LIVE podlega osobnej zgodzie na wdrożenie.
 
 ## 5. Kwestie otwarte
 
