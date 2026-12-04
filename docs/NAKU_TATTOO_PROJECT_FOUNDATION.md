@@ -1,14 +1,14 @@
 # NAKU TATTOO — PROJECT FOUNDATION
 
-**Wersja** 1.1
+**Wersja** 1.2
 
-**Data** 02.12.2026
+**Data** 04.12.2026
 
 **Projekt** NAKU TATTOO
 
 **Repozytorium** `AgaKub/naku-tattoo-landing`
 
-**Podstawa** NAKU TATTOO — AS-IS AUDIT 1.0, decyzje właścicielki projektu z 02.12.2026 oraz zatwierdzenie modelu LOCAL → GIT → LIVE
+**Podstawa** NAKU TATTOO — AS-IS AUDIT 1.0, decyzje właścicielki projektu z 02.12.2026 oraz zatwierdzenie modelu LOCAL → GIT → LIVE oraz decyzja właścicielki o przyjęciu strategii ASTRO CLEAN BUILD
 
 ## 1. Cel i status
 
@@ -29,19 +29,27 @@ AS-IS AUDIT 1.0 zakończono 02.12.2026. Właścicielka zatwierdziła architektur
 
 Trzy strony mają tworzyć spójny wizualnie ekosystem i zachować niezależność techniczną. Role domen opisują zatwierdzony kierunek. Hosting, DNS i szczegóły połączeń między usługami wymagają osobnych decyzji.
 
+### Strategia ASTRO CLEAN BUILD
+
+Właścicielka zatwierdziła zastąpienie strategii ASTRO MIGRATION strategią ASTRO CLEAN BUILD. Nową stronę `nakutattoo.com` budujemy od podstaw w Astro, wykorzystując istniejące zasoby, treści, grafiki, wiedzę biznesową i sprawdzone standardy NAKU SHOP. Historyczny dług techniczny pozostaje poza zakresem nowej implementacji.
+
 ### Architektura NAKU TATTOO
 
 - Frameworkiem NAKU TATTOO jest Astro.
 - Strony korzystają ze wspólnego layoutu i komponentów w obrębie projektu.
 - Design System NAKU TATTOO ma zachować spójność z pozostałymi stronami ekosystemu.
-- Katalog wzorów opiera się na jednym źródle danych. Sposób edycji i przechowywania treści pozostaje otwarty.
-- Projekt utrzymuje minimalną liczbę zależności. Dodatkowy backend, baza danych lub framework frontendowy wymagają uzasadnienia biznesowego.
+- Dynamiczne elementy strony wynikają z danych. Katalog wzorów opiera się na jednym źródle danych. Sposób edycji i przechowywania treści pozostaje otwarty.
+- Projekt utrzymuje minimalną liczbę zależności. CMS, backend, baza danych i dodatkowy framework frontendowy wymagają uzasadnienia biznesowego.
 
 ### Nadrzędne zasady
 
 **AS SIMPLE AS POSSIBLE.**
 
 Wybieramy najprostsze rozwiązanie, które spełnia uzgodnioną potrzebę. Każda funkcjonalność wymaga uzasadnienia biznesowego. Ocena obejmuje zarówno wdrożenie, jak i codzienną obsługę oraz utrzymanie.
+
+**REUSE BEFORE CREATE.**
+
+W pierwszej kolejności wykorzystujemy istniejące zasoby i sprawdzone rozwiązania. Ponowne użycie starego kodu jest opcjonalne i zależy od jego przydatności w nowej architekturze.
 
 **LOW COGNITIVE LOAD BY DESIGN.**
 
@@ -112,8 +120,19 @@ Dla statycznego wydania Astro przed publikacją potwierdzamy możliwość przywr
 
 ## 6. Punkt odniesienia i dalsza praca
 
-Raport AS-IS AUDIT 1.0 jest punktem odniesienia dla istniejących funkcji, integracji i ryzyk. Dotychczasową mapę projektu, mapę wdrożenia, stan i otwarte ścieżki opisują `PROJECT_MAP.md`, `DEPLOYMENT_MAP.md`, `CURRENT_STATE.md` i `OPEN_PATHS.md`. Foundation jest punktem odniesienia dla decyzji zatwierdzonych 02.12.2026.
+Raport AS-IS AUDIT 1.0 jest punktem odniesienia dla istniejących funkcji, integracji i ryzyk. Dotychczasową mapę projektu, mapę wdrożenia, stan i otwarte ścieżki opisują `PROJECT_MAP.md`, `DEPLOYMENT_MAP.md`, `CURRENT_STATE.md` i `OPEN_PATHS.md`. Foundation jest punktem odniesienia dla wcześniejszych obowiązujących decyzji i zatwierdzonej strategii ASTRO CLEAN BUILD.
 
-Przy przygotowaniu dokumentu lokalny `main` miał czysty stan roboczy i wskazywał `15ad15e`. Rzeczywisty zdalny `main` wskazywał `f70ad26`, jeden commit dalej. Porównanie wykonano bez synchronizacji. Wersję wdrożoną należy identyfikować osobno.
+Przy wcześniejszej weryfikacji lokalny `main` miał czysty stan roboczy i wskazywał `15ad15e`. Rzeczywisty zdalny `main` wskazywał `f70ad26`, jeden commit dalej. Porównanie wykonano bez synchronizacji. Wersję wdrożoną należy identyfikować osobno.
 
-Proponowany kolejny etap to opis procesu pracy Nadii i obsługi klienta oraz ustalenie na tej podstawie zakresu NAKU TATTOO 1.0. Decyzje o implementacji, wydaniu i zmianach infrastruktury wymagają osobnego zatwierdzenia.
+Business Process Audit zakończono w ograniczonym zakresie. Astro Migration Audit stanowi materiał referencyjny dla ASTRO CLEAN BUILD.
+
+Dalsza kolejność prac obejmuje sześć etapów.
+
+1. Functional Scope 1.0.
+2. Design System.
+3. Architektura Astro TO-BE.
+4. Master Roadmap i GitHub Issues.
+5. Kontrolowana implementacja.
+6. Testy i PUBLIC LIVE.
+
+Decyzje o implementacji, wydaniu i zmianach infrastruktury wymagają osobnego zatwierdzenia.
