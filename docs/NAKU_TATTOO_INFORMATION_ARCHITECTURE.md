@@ -1,6 +1,6 @@
 # NAKU TATTOO — Information Architecture
 
-**Wersja** 1.1
+**Wersja** 1.2
 
 **Data** 07.12.2026
 
@@ -8,13 +8,13 @@
 
 **Strategia** ASTRO CLEAN BUILD
 
-Dokument rozwija [Project Foundation 1.3](NAKU_TATTOO_PROJECT_FOUNDATION.md) i [Functional Scope 1.1](NAKU_TATTOO_FUNCTIONAL_SCOPE.md). Określa hierarchię funkcjonalną. Ostateczna liczba podstron, adresy URL i projekt wizualny pozostają do ustalenia.
+Dokument rozwija [Project Foundation 1.4](NAKU_TATTOO_PROJECT_FOUNDATION.md) i [Functional Scope 1.2](NAKU_TATTOO_FUNCTIONAL_SCOPE.md). Określa hierarchię funkcjonalną. Ostateczna liczba podstron, adresy URL i projekt wizualny pozostają do ustalenia.
 
 ## 1. Architektura marki
 
 Marki mają wspólną identyfikację wizualną i zachowują niezależność funkcjonalną oraz technologiczną. NAKU Booking System wspiera NAKU TATTOO.
 
-Voucher na tatuaż łączy subbrandy biznesowo. NAKU TATTOO przedstawia voucher i kieruje linkiem z UTM do produktu w NAKU SHOP, który obsługuje sprzedaż i stanowi źródło danych sprzedażowych. Pomiar Voucher Click opisuje [SEO & Measurement Strategy 1.0](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md#9-voucher--połączenie-biznesowe-subbrandów).
+Voucher na tatuaż łączy subbrandy biznesowo. NAKU TATTOO przedstawia voucher i kieruje linkiem z UTM do produktu w NAKU SHOP, który obsługuje sprzedaż i stanowi źródło danych sprzedażowych. Pomiar Voucher Click opisuje [SEO & Measurement Strategy 1.1](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md#9-voucher--połączenie-biznesowe-subbrandów).
 
 ```mermaid
 flowchart TD
@@ -38,7 +38,7 @@ flowchart TD
 
 Logo prowadzi do Home. Menu główne ma trzy pozycje w kolejności **DESIGNS — BOOKING — FAQ**. Diagram przedstawia grupy funkcjonalne i ich zawartość.
 
-Voucher jest funkcją wspierającą poza menu głównym. Dokładne umiejscowienie informacji i docelowy URL produktu pozostają do ustalenia.
+**APPROVED.** Jeden Voucher CTA jest dostępny w Home i Booking, poza menu głównym. Docelowy URL produktu pozostaje otwarty. Szczegóły określa [Astro Architecture TO-BE 1.0](NAKU_TATTOO_ASTRO_ARCHITECTURE.md#8-voucher).
 
 ```mermaid
 flowchart TD
@@ -48,7 +48,8 @@ flowchart TD
     Nav --> Booking["BOOKING · Inquiry · Guest Spots · Booking Rules"]
     Nav --> FAQ["FAQ · Designs · Booking · Tattoo Care"]
     Site --> Footer["FOOTER · Contact · Information · Legal · Brand"]
-    Site --> Voucher["Voucher · umiejscowienie do ustalenia"]
+    Home --> Voucher["Wspólny Voucher CTA"]
+    Booking --> Voucher
     Voucher -->|Link do produktu z UTM| Shop["NAKU SHOP"]
     Home --> Designs
     Home --> Booking
@@ -98,6 +99,7 @@ flowchart TD
     Booking["BOOKING"] --> Inquiry["Inquiry · istniejąca ankieta"]
     Booking --> Guests["Guest Spots"]
     Booking --> Rules["Booking Rules"]
+    Booking --> Voucher["Wspólny Voucher CTA"]
     Designs["Flash / Custom"] --> Inquiry
     Inquiry --> Communication["Communication · Instagram DM lub e-mail"]
     Communication --> Process["Booking Process"]
@@ -122,7 +124,7 @@ Schemat obejmuje zatwierdzone elementy funkcjonalne. Kolejność, proporcje i wy
 
 ```mermaid
 flowchart TD
-    Header["Header i Main Navigation"] --> Hero
+    Home["HOME"] --> Header["Header i Main Navigation"] --> Hero
     Hero --> Flash["Flash Designs"]
     Flash --> Custom["Custom Designs"]
     Custom --> Booking["Booking / Inquiry"]
@@ -130,6 +132,7 @@ flowchart TD
     Guests --> About
     About --> Instagram["Instagram Feed"]
     Instagram --> Footer
+    Home --> Voucher["Wspólny Voucher CTA"]
 ```
 
 ## 7. FOOTER
@@ -146,7 +149,7 @@ flowchart TD
 
 ## 8. SEO & Measurement by Design
 
-SEO i pomiary obejmują całą architekturę informacji i funkcjonują poza menu. Zatwierdzony standard języków, SEO, Meta, pomiarów i zgód określa [SEO & Measurement Strategy 1.0](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md). Implementacja mechanizmów SEO i pomiarów jest poza zakresem tego etapu.
+SEO i pomiary obejmują całą architekturę informacji i funkcjonują poza menu. Zatwierdzony standard języków, SEO, Meta, pomiarów i zgód określa [SEO & Measurement Strategy 1.1](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md). Implementacja mechanizmów SEO i pomiarów jest poza zakresem tego etapu.
 
 ### SEO
 
@@ -178,7 +181,7 @@ flowchart TD
     Custom["Custom Designs"] --> Inquiry
     Inquiry --> Communication["Communication · Instagram DM lub e-mail"]
     Communication --> Booking["Booking Process"] --> Session["Tattoo Session"] --> Aftercare
-    Voucher["Informacja o voucherze"] -->|Link do produktu z UTM| Shop["NAKU SHOP · zakup vouchera"]
+    Voucher["Voucher CTA · Home i Booking"] -->|Link do produktu z UTM| Shop["NAKU SHOP · zakup vouchera"]
 ```
 
 Pełną [Customer Measurement Journey](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md#customer-measurement-journey) określa strategia. Poniższy diagram pokazuje granice pomiaru dla ścieżek Inquiry, DM i Voucher.

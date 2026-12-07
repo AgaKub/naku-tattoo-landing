@@ -1,8 +1,8 @@
 # NAKU TATTOO — Design System
 
-**Wersja** 1.0
+**Wersja** 1.1
 
-**Data** 04.12.2026
+**Data** 07.12.2026
 
 **Podstawa** [Project Foundation 1.2](NAKU_TATTOO_PROJECT_FOUNDATION.md), [Functional Scope 1.0](NAKU_TATTOO_FUNCTIONAL_SCOPE.md), [Information Architecture 1.0](NAKU_TATTOO_INFORMATION_ARCHITECTURE.md), ustalenia Design System Audit i Global Typography Audit przekazane w zakresie zadania oraz [NAKU SHOP Issue #75](https://github.com/AgaKub/naku-online-shop/issues/75).
 
@@ -66,7 +66,7 @@ Mobile   [ Logo → Home ]                                · motyw kratki
 
 ## 6. Layout i karty wzorów
 
-**Katalog NAKU SHOP / ADAPT.** Jeden komponent karty kolekcji i jeden komponent karty wzoru. Katalog pobiera dane z jednego źródła. Grafiki zachowują oryginalne proporcje. Karta wzoru pokazuje nazwę, cenę i dostępność, oferuje Try-on dla odpowiednich wzorów oraz prowadzi do wspólnej ankiety Inquiry z kontekstem wzoru. Sposób przekazania kontekstu wymaga odrębnej decyzji technicznej.
+**Katalog NAKU SHOP / ADAPT.** Jeden komponent karty kolekcji i jeden komponent karty wzoru. Katalog pobiera dane z jednego źródła. Grafiki zachowują oryginalne proporcje. Karta wzoru pokazuje nazwę, cenę i dostępność, oferuje Try-on dla odpowiednich wzorów oraz prowadzi do wspólnej ankiety Inquiry z kontekstem wzoru. Przekazywanie identyfikatora wzoru przez URL jest zatwierdzone w [Astro Architecture TO-BE 1.0](NAKU_TATTOO_ASTRO_ARCHITECTURE.md#6-inquiry--booking).
 
 ```text
 Karta kolekcji                 Karta wzoru
@@ -98,7 +98,7 @@ Desktop  [ A ][ B ][ C ]    Tablet  [ A ][ B ]    Mobile  [ A ]
 | Inquiry | Istniejący Booking System jako punkt odniesienia |
 | Try-on | Istniejące rozwiązanie do inspekcji |
 
-Statusy wzorów to **Available**, **Reserved** i **Unavailable**. Każdy status ma widoczną etykietę tekstową i wyróżnienie kolorem. Integracje techniczne Inquiry, Instagram Feed i Try-on wymagają osobnych decyzji.
+Statusy wzorów to **Available**, **Reserved** i **Unavailable**. Każdy status ma widoczną etykietę tekstową i wyróżnienie kolorem. Zatwierdzone kierunki techniczne Inquiry, Instagram Feed i Try-on określa [Astro Architecture TO-BE 1.0](NAKU_TATTOO_ASTRO_ARCHITECTURE.md).
 
 ## 8. Responsywność i Accessibility
 
@@ -119,4 +119,4 @@ AS SIMPLE AS POSSIBLE · KISS · DRY · YAGNI · SSOT · REUSE BEFORE CREATE · 
 - Nadia przygotowuje dedykowane logo i wybiera wspólny krój.
 - Dominujące akcenty, role kolorów i kontrast wymagają odbioru.
 - Proporcje nagłówka i kart, spacing i dokładne breakpointy wymagają sprawdzenia na rzeczywistych grafikach i urządzeniach.
-- Odbiór wizualny i dostępności oraz decyzje techniczne dotyczące Inquiry, Instagram Feed i Try-on pozostają otwarte.
+- Odbiór wizualny i dostępności pozostaje otwarty.

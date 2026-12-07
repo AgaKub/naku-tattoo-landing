@@ -1,6 +1,6 @@
 # NAKU TATTOO — SEO & Measurement Strategy
 
-**Wersja** 1.0
+**Wersja** 1.1
 
 **Data** 07.12.2026
 
@@ -10,7 +10,7 @@
 
 Dokument zapisuje zatwierdzony standard SEO, pomiarów i prywatności dla NAKU TATTOO. Podstawą jest zakończony SEO & Measurement Audit oraz decyzje właścicielki. Strategia uwzględnia ryzyko utraty ścieżek URL, pomijania i dublowania zdarzeń oraz brak stałego dostępu do zmiany zgody w dotychczasowym rozwiązaniu.
 
-Dokumenty powiązane obejmują [Project Foundation 1.3](NAKU_TATTOO_PROJECT_FOUNDATION.md), [Functional Scope 1.1](NAKU_TATTOO_FUNCTIONAL_SCOPE.md), [Information Architecture 1.1](NAKU_TATTOO_INFORMATION_ARCHITECTURE.md) i [Design System 1.0](NAKU_TATTOO_DESIGN_SYSTEM.md).
+Dokumenty powiązane obejmują [Project Foundation 1.4](NAKU_TATTOO_PROJECT_FOUNDATION.md), [Functional Scope 1.2](NAKU_TATTOO_FUNCTIONAL_SCOPE.md), [Information Architecture 1.2](NAKU_TATTOO_INFORMATION_ARCHITECTURE.md) i [Design System 1.1](NAKU_TATTOO_DESIGN_SYSTEM.md).
 
 ## 1. Architektura SEO & Measurement
 
@@ -28,10 +28,12 @@ flowchart TD
 
 Kanoniczna domena to `https://nakutattoo.com`, bez `www`. Strona ma wersje PL i EN według wzorca NAKU SHOP, z domyślną wersją PL i przełącznikiem języka. Obie wersje korzystają z jednej bazy kodu, wspólnych danych i komponentów. Odpowiadające sobie strony mają wzajemne odwołania `hreflang`.
 
+**APPROVED.** Lokalizowane trasy mają prefiksy `/pl/` i `/en/`. Domyślne przejście z `/` do `/pl/` ma być przekierowaniem HTTP 301 zgodnie z [Astro Architecture TO-BE 1.0](NAKU_TATTOO_ASTRO_ARCHITECTURE.md#3-routing-plen).
+
 ```mermaid
 flowchart TD
-    Domain["nakutattoo.com · HTTPS · bez www"] --> PL["PL · wersja domyślna"]
-    Domain --> EN["EN"]
+    Domain["nakutattoo.com · HTTPS · bez www"] -->|HTTP 301 z /| PL["/pl/ · wersja domyślna"]
+    Domain --> EN["/en/ · EN"]
     PL <-->|Wzajemne hreflang i przełącznik języka| EN
     Shared["Wspólna baza kodu, dane i komponenty"] --> PL
     Shared --> EN
@@ -41,7 +43,7 @@ flowchart TD
 
 Centralna mapa przekierowań 301 chroni istniejące adresy oraz ich wartość SEO. Dotychczasowe treści anglojęzyczne kierujemy do odpowiadających im wersji EN. Przekierowania zachowują dozwolone parametry UTM i kontekst Try-on oraz prowadzą bez zbędnych łańcuchów do adresu docelowego.
 
-Publiczne treści podlegają indeksowaniu. Strony techniczne wykluczamy zgodnie z ich przeznaczeniem. Przed migracją zapisujemy baseline w Google Search Console, a po wdrożeniu kontrolujemy przekierowania i indeksowanie. Dokładną mapę URL i mechanizm przekierowań określi Astro Architecture TO-BE.
+Publiczne treści podlegają indeksowaniu. Strony techniczne wykluczamy zgodnie z ich przeznaczeniem. Przed migracją zapisujemy baseline w Google Search Console, a po wdrożeniu kontrolujemy przekierowania i indeksowanie. Dokładna mapa migracji URL i mechanizm wykonania HTTP 301 pozostają otwarte zgodnie z [Astro Architecture TO-BE 1.0](NAKU_TATTOO_ASTRO_ARCHITECTURE.md#3-routing-plen).
 
 ```mermaid
 flowchart LR
@@ -162,12 +164,12 @@ NAKU TATTOO przedstawia voucher na tatuaż i kieruje do produktu w NAKU SHOP lin
 
 Połączenie ogranicza się do linku między technologicznie niezależnymi witrynami. Ceny i płatności pozostają wyłącznie w NAKU SHOP. Zakres nie obejmuje API ani synchronizacji produktów. Wydawanie i rozliczanie voucherów podlega odrębnemu zadaniu NAKU SHOP.
 
-Umiejscowienie informacji o voucherze i docelowy URL pozostają otwarte. Zachowanie atrybucji UTM aż do zakupu wymaga weryfikacji.
+**APPROVED.** Wspólny Voucher CTA jest dostępny w Home i Booking zgodnie z [Astro Architecture TO-BE 1.0](NAKU_TATTOO_ASTRO_ARCHITECTURE.md#8-voucher). Docelowy URL pozostaje otwarty. Zachowanie atrybucji UTM aż do zakupu wymaga weryfikacji.
 
 ```mermaid
 flowchart LR
     subgraph Tattoo["NAKU TATTOO"]
-        Info["Informacja o voucherze"] --> Link["Link do produktu"]
+        Info["Voucher CTA · Home i Booking"] --> Link["Link do produktu"]
         Link -.-> Click["Voucher Click · intencja"]
     end
     subgraph Shop["NAKU SHOP"]

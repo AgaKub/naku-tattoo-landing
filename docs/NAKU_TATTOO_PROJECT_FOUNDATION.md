@@ -1,6 +1,6 @@
 # NAKU TATTOO — PROJECT FOUNDATION
 
-**Wersja** 1.3
+**Wersja** 1.4
 
 **Data** 07.12.2026
 
@@ -29,7 +29,7 @@ AS-IS AUDIT 1.0 zakończono 02.12.2026. Właścicielka zatwierdziła architektur
 
 Trzy strony mają tworzyć spójny wizualnie ekosystem i zachować niezależność techniczną. Role domen opisują zatwierdzony kierunek. Hosting, DNS i szczegóły połączeń między usługami wymagają osobnych decyzji.
 
-Voucher na tatuaż jest połączeniem biznesowym subbrandów. NAKU TATTOO przedstawia voucher i linkuje do produktu w NAKU SHOP. NAKU SHOP jest jedynym systemem sprzedażowym i źródłem danych o sprzedaży voucherów. Obie witryny zachowują niezależność technologiczną. Zasady pomiaru określa [SEO & Measurement Strategy 1.0](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md#9-voucher--połączenie-biznesowe-subbrandów).
+Voucher na tatuaż jest połączeniem biznesowym subbrandów. NAKU TATTOO przedstawia voucher i linkuje do produktu w NAKU SHOP. NAKU SHOP jest jedynym systemem sprzedażowym i źródłem danych o sprzedaży voucherów. Obie witryny zachowują niezależność technologiczną. Zasady pomiaru określa [SEO & Measurement Strategy 1.1](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md#9-voucher--połączenie-biznesowe-subbrandów).
 
 ### Strategia ASTRO CLEAN BUILD
 
@@ -40,7 +40,8 @@ Właścicielka zatwierdziła zastąpienie strategii ASTRO MIGRATION strategią A
 - Frameworkiem NAKU TATTOO jest Astro.
 - Strony korzystają ze wspólnego layoutu i komponentów w obrębie projektu.
 - Design System NAKU TATTOO ma zachować spójność z pozostałymi stronami ekosystemu.
-- Dynamiczne elementy strony wynikają z danych. Katalog wzorów opiera się na jednym źródle danych. Sposób edycji i przechowywania treści pozostaje otwarty.
+- **APPROVED.** Statyczne dane i treści są wersjonowane w repozytorium. Katalog wzorów ma jedno źródło danych, a jego aktualizacje trafiają na stronę przez build. Szczegóły określa [Astro Architecture TO-BE 1.0](NAKU_TATTOO_ASTRO_ARCHITECTURE.md#2-content--data--ssot).
+- **APPROVED WARUNKOWO.** Render Static Site jest preferowanym hostingiem NAKU TATTOO. Przełączenie produkcji pozostaje **BLOCKED** do spełnienia [bramek wdrożenia](NAKU_TATTOO_ASTRO_ARCHITECTURE.md#10-hosting-dns--deployment).
 - Projekt utrzymuje minimalną liczbę zależności. CMS, backend, baza danych i dodatkowy framework frontendowy wymagają uzasadnienia biznesowego.
 
 ### Wielojęzyczność i pomiary
@@ -48,7 +49,7 @@ Właścicielka zatwierdziła zastąpienie strategii ASTRO MIGRATION strategią A
 - **Wielojęzyczność PL/EN — APPROVED.**
 - **Strategia analityki i pomiarów — APPROVED.**
 
-Zatwierdzone szczegóły dotyczące języków, SEO, Meta, pomiarów i zgód określa [SEO & Measurement Strategy 1.0](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md).
+Zatwierdzone szczegóły dotyczące języków, SEO, Meta, pomiarów i zgód określa [SEO & Measurement Strategy 1.1](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md).
 
 ### Nadrzędne zasady
 
@@ -118,9 +119,9 @@ Dla statycznego wydania Astro przed publikacją potwierdzamy możliwość przywr
 | Zakres NAKU TATTOO 1.0 | Jakie funkcje i ścieżki mają wejść do pierwszego wydania? |
 | Praca Nadii i obsługa klientów | Jak wygląda przebieg od zainteresowania wzorem do obsługi zgłoszenia i które czynności warto uprościć? |
 | Booking | Jaki zakres procesu ma obsługiwać system i jakie informacje mają trafiać do niego z NAKU TATTOO? |
-| Zarządzanie treścią | Kto aktualizuje katalog i pozostałe treści, jak często i w jaki sposób? |
-| Try-on | Jaką rolę ma pełnić przymiarka i jaki ma być zakres jej obecności w pierwszym wydaniu? |
-| Hosting i DNS | Gdzie będą utrzymywane poszczególne strony i jak ma wyglądać konfiguracja domen? |
+| Zarządzanie treścią | Kto aktualizuje katalog i pozostałe treści oraz jak często? |
+| Try-on | Jak adaptacja zachowa się na aktualnych urządzeniach mobilnych? Status **NOT VERIFIED**. |
+| Hosting i DNS | Czy Render Static Site spełni bramki wdrożenia i jaka będzie docelowa konfiguracja DNS? |
 | Chronione URL-e i przekierowania | Które istniejące adresy, w tym odnośniki z kampanii, należy zachować i dokąd mają prowadzić? |
 | Szczegółowa architektura TO-BE | Jak po ustaleniu zakresu odwzorować strony, treści, komponenty i granice integracji? |
 | Master Roadmap | Jaka jest kolejność etapów, ich zależności i kryteria zakończenia? |

@@ -1,6 +1,6 @@
 # NAKU TATTOO — Functional Scope
 
-**Wersja** 1.1
+**Wersja** 1.2
 
 **Data** 07.12.2026
 
@@ -35,7 +35,7 @@ flowchart TD
 
 ## Strategia
 
-Budujemy `nakutattoo.com` od podstaw w Astro zgodnie ze strategią **ASTRO CLEAN BUILD** przyjętą w [Project Foundation 1.3](NAKU_TATTOO_PROJECT_FOUNDATION.md). Wykorzystujemy istniejące zasoby, treści, grafiki, wiedzę biznesową i sprawdzone standardy NAKU SHOP.
+Budujemy `nakutattoo.com` od podstaw w Astro zgodnie ze strategią **ASTRO CLEAN BUILD** przyjętą w [Project Foundation 1.4](NAKU_TATTOO_PROJECT_FOUNDATION.md). Wykorzystujemy istniejące zasoby, treści, grafiki, wiedzę biznesową i sprawdzone standardy NAKU SHOP.
 
 ## CORE
 
@@ -55,7 +55,7 @@ Budujemy `nakutattoo.com` od podstaw w Astro zgodnie ze strategią **ASTRO CLEAN
 - **About** obejmuje tematyczny wycinek nadrzędnego About.
 - **Instagram Feed** wykorzystuje wzorzec NAKU SHOP.
 - **Contact** wykorzystuje wzorzec NAKU SHOP.
-- **Voucher** obejmuje informację o voucherze na tatuaż i link z UTM do produktu w NAKU SHOP. Kliknięcie mierzy Voucher Click zgodnie z [SEO & Measurement Strategy 1.0](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md#9-voucher--połączenie-biznesowe-subbrandów).
+- **Voucher** obejmuje informację o voucherze na tatuaż i link z UTM do produktu w NAKU SHOP. Kliknięcie mierzy Voucher Click zgodnie z [SEO & Measurement Strategy 1.1](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md#9-voucher--połączenie-biznesowe-subbrandów).
 
 NAKU SHOP odpowiada za produkt, cenę, koszyk, checkout, płatność, obsługę zamówienia i dane o sprzedaży voucherów.
 
@@ -82,13 +82,15 @@ flowchart TD
 
 Integracja Messaging API nie jest warunkiem rozpoczęcia budowy Astro.
 
+## Zatwierdzone kierunki integracji
+
+Try-on wykorzystuje adaptację istniejącego silnika, Inquiry prowadzi do jednego formularza Booking, Instagram Feed opiera się na zatwierdzonym buildzie i statycznym fallbacku, a Voucher korzysta ze wspólnego CTA w Home i Booking. Szczegóły, priorytety i bramki określa [Astro Architecture TO-BE 1.0](NAKU_TATTOO_ASTRO_ARCHITECTURE.md).
+
 ## Otwarte decyzje
 
-- Liczba podstron, sekcje i nawigacja.
+- Ostateczna liczba podstron i szczegóły sekcji.
 - Umiejscowienie Portfolio.
-- Integracja Inquiry i Booking.
-- Implementacja Try-on.
-- Aktualizacja katalogu.
-- Integracja Instagram Feed i DM.
-- Hosting.
-- Umiejscowienie informacji o voucherze i docelowy URL produktu w NAKU SHOP.
+- Odpowiedzialność za katalog i częstotliwość aktualizacji.
+- Automatyczne odświeżanie Instagram Feed oraz weryfikacja uprawnień Meta.
+- Weryfikacja warunkowego wyboru hostingu.
+- Docelowy URL produktu w NAKU SHOP.
