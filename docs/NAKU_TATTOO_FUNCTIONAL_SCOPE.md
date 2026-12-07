@@ -1,8 +1,8 @@
 # NAKU TATTOO — Functional Scope
 
-**Wersja** 1.0
+**Wersja** 1.1
 
-**Data** 04.12.2026
+**Data** 07.12.2026
 
 **Repozytorium** `AgaKub/naku-tattoo-landing`
 
@@ -30,11 +30,12 @@ flowchart TD
     Nadia --> Tattoo
     Nadia --> Shop
     Tattoo --> BookingSystem
+    Tattoo -->|Voucher · link do produktu| Shop
 ```
 
 ## Strategia
 
-Budujemy `nakutattoo.com` od podstaw w Astro zgodnie ze strategią **ASTRO CLEAN BUILD** przyjętą w [Project Foundation 1.2](NAKU_TATTOO_PROJECT_FOUNDATION.md). Wykorzystujemy istniejące zasoby, treści, grafiki, wiedzę biznesową i sprawdzone standardy NAKU SHOP.
+Budujemy `nakutattoo.com` od podstaw w Astro zgodnie ze strategią **ASTRO CLEAN BUILD** przyjętą w [Project Foundation 1.3](NAKU_TATTOO_PROJECT_FOUNDATION.md). Wykorzystujemy istniejące zasoby, treści, grafiki, wiedzę biznesową i sprawdzone standardy NAKU SHOP.
 
 ## CORE
 
@@ -54,8 +55,9 @@ Budujemy `nakutattoo.com` od podstaw w Astro zgodnie ze strategią **ASTRO CLEAN
 - **About** obejmuje tematyczny wycinek nadrzędnego About.
 - **Instagram Feed** wykorzystuje wzorzec NAKU SHOP.
 - **Contact** wykorzystuje wzorzec NAKU SHOP.
+- **Voucher** obejmuje informację o voucherze na tatuaż i link z UTM do produktu w NAKU SHOP. Kliknięcie mierzy Voucher Click zgodnie z [SEO & Measurement Strategy 1.0](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md#9-voucher--połączenie-biznesowe-subbrandów).
 
-Shop pozostaje poza zakresem.
+NAKU SHOP odpowiada za produkt, cenę, koszyk, checkout, płatność, obsługę zamówienia i dane o sprzedaży voucherów.
 
 ## Główna ścieżka klienta
 
@@ -66,7 +68,9 @@ flowchart TD
     Designs["Designs (Flash / Custom)"] --> Inquiry --> Booking --> Session["Tattoo Session"] --> Aftercare
     subgraph Independent["Dostęp niezależny od głównej ścieżki"]
         Support["FAQ · Home · Portfolio · Aftercare · Guest Spots · About · Instagram Feed · Contact"]
+        Voucher["Voucher · informacja i link z UTM"]
     end
+    Voucher --> Shop["NAKU SHOP · zakup vouchera"]
 ```
 
 ## Planowany rozwój
@@ -87,3 +91,4 @@ Integracja Messaging API nie jest warunkiem rozpoczęcia budowy Astro.
 - Aktualizacja katalogu.
 - Integracja Instagram Feed i DM.
 - Hosting.
+- Umiejscowienie informacji o voucherze i docelowy URL produktu w NAKU SHOP.

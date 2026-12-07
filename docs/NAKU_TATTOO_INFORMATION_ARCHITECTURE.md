@@ -1,18 +1,20 @@
 # NAKU TATTOO — Information Architecture
 
-**Wersja** 1.0
+**Wersja** 1.1
 
-**Data** 04.12.2026
+**Data** 07.12.2026
 
 **Repozytorium** `AgaKub/naku-tattoo-landing`
 
 **Strategia** ASTRO CLEAN BUILD
 
-Dokument rozwija [Project Foundation 1.2](NAKU_TATTOO_PROJECT_FOUNDATION.md) i [Functional Scope 1.0](NAKU_TATTOO_FUNCTIONAL_SCOPE.md). Określa hierarchię funkcjonalną. Ostateczna liczba podstron, adresy URL i projekt wizualny pozostają do ustalenia.
+Dokument rozwija [Project Foundation 1.3](NAKU_TATTOO_PROJECT_FOUNDATION.md) i [Functional Scope 1.1](NAKU_TATTOO_FUNCTIONAL_SCOPE.md). Określa hierarchię funkcjonalną. Ostateczna liczba podstron, adresy URL i projekt wizualny pozostają do ustalenia.
 
 ## 1. Architektura marki
 
 Marki mają wspólną identyfikację wizualną i zachowują niezależność funkcjonalną oraz technologiczną. NAKU Booking System wspiera NAKU TATTOO.
+
+Voucher na tatuaż łączy subbrandy biznesowo. NAKU TATTOO przedstawia voucher i kieruje linkiem z UTM do produktu w NAKU SHOP, który obsługuje sprzedaż i stanowi źródło danych sprzedażowych. Pomiar Voucher Click opisuje [SEO & Measurement Strategy 1.0](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md#9-voucher--połączenie-biznesowe-subbrandów).
 
 ```mermaid
 flowchart TD
@@ -29,11 +31,14 @@ flowchart TD
     Nadia --> Tattoo
     Nadia --> Shop
     Tattoo --> System
+    Tattoo -->|Voucher · link do produktu z UTM| Shop
 ```
 
 ## 2. Information Architecture i Main Navigation
 
 Logo prowadzi do Home. Menu główne ma trzy pozycje w kolejności **DESIGNS — BOOKING — FAQ**. Diagram przedstawia grupy funkcjonalne i ich zawartość.
+
+Voucher jest funkcją wspierającą poza menu głównym. Dokładne umiejscowienie informacji i docelowy URL produktu pozostają do ustalenia.
 
 ```mermaid
 flowchart TD
@@ -43,6 +48,8 @@ flowchart TD
     Nav --> Booking["BOOKING · Inquiry · Guest Spots · Booking Rules"]
     Nav --> FAQ["FAQ · Designs · Booking · Tattoo Care"]
     Site --> Footer["FOOTER · Contact · Information · Legal · Brand"]
+    Site --> Voucher["Voucher · umiejscowienie do ustalenia"]
+    Voucher -->|Link do produktu z UTM| Shop["NAKU SHOP"]
     Home --> Designs
     Home --> Booking
     Designs -->|Wspólna ankieta| Inquiry["Inquiry"]
@@ -127,7 +134,7 @@ flowchart TD
 
 ## 7. FOOTER
 
-Stopka korzysta z wizualnego i funkcjonalnego wzorca NAKU SHOP. Link marki prowadzi do `nadiakubczak.com`. Stopka nie zawiera bezpośredniego linku do NAKU SHOP.
+Stopka korzysta z wizualnego i funkcjonalnego wzorca NAKU SHOP. Link marki prowadzi do `nadiakubczak.com`.
 
 ```mermaid
 flowchart TD
@@ -139,7 +146,7 @@ flowchart TD
 
 ## 8. SEO & Measurement by Design
 
-SEO i pomiary obejmują całą architekturę informacji i funkcjonują poza menu. Szczegóły określi SEO & Measurement Strategy 1.0. Implementacja mechanizmów SEO i pomiarów jest poza zakresem tego etapu.
+SEO i pomiary obejmują całą architekturę informacji i funkcjonują poza menu. Zatwierdzony standard języków, SEO, Meta, pomiarów i zgód określa [SEO & Measurement Strategy 1.0](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md). Implementacja mechanizmów SEO i pomiarów jest poza zakresem tego etapu.
 
 ### SEO
 
@@ -150,16 +157,11 @@ SEO i pomiary obejmują całą architekturę informacji i funkcjonują poza menu
 
 ### Analytics & Measurement
 
-- Źródła ruchu i kampanii oraz wyświetlenia stron.
-- Zainteresowanie poszczególnymi wzorami, korzystanie z Tattoo Try-on i przejścia do Instagram DM.
-- Rozpoczęcie i skuteczne wysłanie Inquiry jako osobne zdarzenia.
-- Potwierdzone rezerwacje i zrealizowane sesje tatuażu jako osobne wyniki.
+NAKU TATTOO mierzy aktywność marketingową według [zatwierdzonego słownika zdarzeń](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md#7-zdarzenia-marketingowe-i-utm). Inquiry Click, Instagram DM Click i Voucher Click mierzą intencję. Zapisane zgłoszenia, potwierdzone rezerwacje i zrealizowane sesje są [wynikami operacyjnymi Booking](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md#8-booking--granica-pomiarowa). Potwierdzone zakupy voucherów wykazuje NAKU SHOP.
 
-Zainteresowanie, zgłoszenie, rezerwacja i zrealizowana usługa to odrębne etapy. Przejście do DM oznacza wybór kanału kontaktu. Try-on jest opcjonalny.
+### Meta i zakres startowy
 
-### Narzędzia referencyjne
-
-Punktem odniesienia są doświadczenia NAKU SHOP z Google Search Console, Meta Pixel, Meta for Developers, UTM i Cookie Consent. Do decyzji pozostają GA4, Conversions API, liczba pikseli, konfiguracja źródeł danych i szczegółowy zakres zdarzeń.
+Oddzielne źródła danych Meta dla NAKU TATTOO i NAKU SHOP są zatwierdzone. GA4 i Conversions API pozostają poza zakresem startowym. Szczegółowa konfiguracja i uprawnienia wymagają weryfikacji zgodnie ze [strategią Meta](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md#6-meta).
 
 ### Privacy by Design
 
@@ -176,18 +178,20 @@ flowchart TD
     Custom["Custom Designs"] --> Inquiry
     Inquiry --> Communication["Communication · Instagram DM lub e-mail"]
     Communication --> Booking["Booking Process"] --> Session["Tattoo Session"] --> Aftercare
+    Voucher["Informacja o voucherze"] -->|Link do produktu z UTM| Shop["NAKU SHOP · zakup vouchera"]
 ```
+
+Pełną [Customer Measurement Journey](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md#customer-measurement-journey) określa strategia. Poniższy diagram pokazuje granice pomiaru dla ścieżek Inquiry, DM i Voucher.
 
 ```mermaid
 flowchart TD
-    Traffic["Źródła ruchu i kampanie"] --> Views["Wyświetlenia stron"]
-    Views --> Designs["Designs · zainteresowanie wzorem"]
-    Designs --> Start["Rozpoczęcie Inquiry"]
-    Designs --> TryOn["Tattoo Try-on · opcjonalnie"] --> Start
-    Start --> Submit["Skuteczne wysłanie Inquiry"]
-    Submit --> Booking["Potwierdzona rezerwacja"]
-    Booking --> Session["Zrealizowana Tattoo Session"]
-    Designs --> DM["Przejście do Instagram DM · alternatywny kontakt"]
+    subgraph Tattoo["NAKU TATTOO · zdarzenia marketingowe"]
+        Page["Page View"] --> Inquiry["Inquiry Click"]
+        Page --> DM["Instagram DM Click"]
+        Page --> Voucher["Voucher Click"]
+    end
+    Booking["NAKU Booking System · zbiorcze wyniki operacyjne"]
+    Shop["NAKU SHOP · dane sprzedaży voucherów"]
 ```
 
 ## 10. Zasady nadrzędne

@@ -1,8 +1,8 @@
 # NAKU TATTOO — PROJECT FOUNDATION
 
-**Wersja** 1.2
+**Wersja** 1.3
 
-**Data** 04.12.2026
+**Data** 07.12.2026
 
 **Projekt** NAKU TATTOO
 
@@ -29,6 +29,8 @@ AS-IS AUDIT 1.0 zakończono 02.12.2026. Właścicielka zatwierdziła architektur
 
 Trzy strony mają tworzyć spójny wizualnie ekosystem i zachować niezależność techniczną. Role domen opisują zatwierdzony kierunek. Hosting, DNS i szczegóły połączeń między usługami wymagają osobnych decyzji.
 
+Voucher na tatuaż jest połączeniem biznesowym subbrandów. NAKU TATTOO przedstawia voucher i linkuje do produktu w NAKU SHOP. NAKU SHOP jest jedynym systemem sprzedażowym i źródłem danych o sprzedaży voucherów. Obie witryny zachowują niezależność technologiczną. Zasady pomiaru określa [SEO & Measurement Strategy 1.0](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md#9-voucher--połączenie-biznesowe-subbrandów).
+
 ### Strategia ASTRO CLEAN BUILD
 
 Właścicielka zatwierdziła zastąpienie strategii ASTRO MIGRATION strategią ASTRO CLEAN BUILD. Nową stronę `nakutattoo.com` budujemy od podstaw w Astro, wykorzystując istniejące zasoby, treści, grafiki, wiedzę biznesową i sprawdzone standardy NAKU SHOP. Historyczny dług techniczny pozostaje poza zakresem nowej implementacji.
@@ -40,6 +42,13 @@ Właścicielka zatwierdziła zastąpienie strategii ASTRO MIGRATION strategią A
 - Design System NAKU TATTOO ma zachować spójność z pozostałymi stronami ekosystemu.
 - Dynamiczne elementy strony wynikają z danych. Katalog wzorów opiera się na jednym źródle danych. Sposób edycji i przechowywania treści pozostaje otwarty.
 - Projekt utrzymuje minimalną liczbę zależności. CMS, backend, baza danych i dodatkowy framework frontendowy wymagają uzasadnienia biznesowego.
+
+### Wielojęzyczność i pomiary
+
+- **Wielojęzyczność PL/EN — APPROVED.**
+- **Strategia analityki i pomiarów — APPROVED.**
+
+Zatwierdzone szczegóły dotyczące języków, SEO, Meta, pomiarów i zgód określa [SEO & Measurement Strategy 1.0](NAKU_TATTOO_SEO_MEASUREMENT_STRATEGY.md).
 
 ### Nadrzędne zasady
 
@@ -111,10 +120,8 @@ Dla statycznego wydania Astro przed publikacją potwierdzamy możliwość przywr
 | Booking | Jaki zakres procesu ma obsługiwać system i jakie informacje mają trafiać do niego z NAKU TATTOO? |
 | Zarządzanie treścią | Kto aktualizuje katalog i pozostałe treści, jak często i w jaki sposób? |
 | Try-on | Jaką rolę ma pełnić przymiarka i jaki ma być zakres jej obecności w pierwszym wydaniu? |
-| Wielojęzyczność | Jakie języki są potrzebne i które treści lub ścieżki wymagają tłumaczenia? |
 | Hosting i DNS | Gdzie będą utrzymywane poszczególne strony i jak ma wyglądać konfiguracja domen? |
 | Chronione URL-e i przekierowania | Które istniejące adresy, w tym odnośniki z kampanii, należy zachować i dokąd mają prowadzić? |
-| Analityka | Jakie pytania biznesowe ma wspierać pomiar, jakie zdarzenia są potrzebne i jak ma działać zgoda? |
 | Szczegółowa architektura TO-BE | Jak po ustaleniu zakresu odwzorować strony, treści, komponenty i granice integracji? |
 | Master Roadmap | Jaka jest kolejność etapów, ich zależności i kryteria zakończenia? |
 
