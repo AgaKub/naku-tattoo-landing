@@ -25,6 +25,19 @@ P0, P1 i P2 określają priorytet biznesowy. O zgodzie na PUBLIC LIVE decydują 
 
 AS SIMPLE AS POSSIBLE · KISS · DRY · YAGNI · SSOT · REUSE BEFORE CREATE · Mobile First · LOW COGNITIVE LOAD BY DESIGN.
 
+### Performance by Design
+
+- Kontrola wydajności jako stałe kryterium odbioru każdego etapu.
+- Minimalizacja wagi HTML, CSS, JS i grafik.
+- Responsive images, lazy loading poza pierwszym ekranem.
+- Priorytet zasobu LCP, zapobieganie CLS, ograniczanie JS.
+- Zachowanie jakości i oryginałów prac Nadii.
+- Budżety wydajności ustalane na podstawie pomiarów.
+- Q3: pełny audyt wydajności i Core Web Vitals.
+- R2: weryfikacja rzeczywistej wydajności LIVE.
+
+Referencja: NAKU SHOP #123 — Image Optimization.
+
 ## Etapy i zależności
 
 Diagram pokazuje kolejność etapów. Weryfikację hostingu Q1 można rozpocząć po F2.

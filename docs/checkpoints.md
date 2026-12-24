@@ -1850,3 +1850,23 @@ After push, confirm GitHub Pages/live site once deployment finishes.
 ### Rule
 
 One step at a time.
+
+---
+
+## 2026-12-24 — NAKU TATTOO F3 — PL/EN Foundation
+
+- Branch: feature/astro-clean-build
+- Tested SHA: 2ab9dbde5a993b172e30c5c03ea96dc8a70e1333
+- LOCAL / GIT: SYNC, CLEAN przed aktualizacja dokumentacji.
+- Shared Base Layout, routes.js, global CSS, Design Tokens: PASS.
+- Static build: PASS, 3 pages, 443 ms.
+- PL/EN language switch: PASS in both directions.
+- Performance baseline: 1944 B total HTML output.
+- Individual HTML files: 238 B, 850 B, 856 B.
+- Separate CSS and client-side JS files: 0.
+- LCP and other Core Web Vitals: not yet measured.
+- Root HTTP 301 verification deferred to Q2.
+- Technical acceptance: PASS.
+- PUBLIC LIVE: unchanged, BLOCKED.
+- Next implementation stage: C1, after documentation acceptance.
+
