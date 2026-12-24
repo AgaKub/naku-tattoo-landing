@@ -1,0 +1,31 @@
+:root {
+  --color-background: #FFFFFF;
+  --color-text: #050505;
+  --color-pink: #EF8BA9;
+  --color-green: #05AA75;
+  --color-grid-pink: #F5C2DC;
+  --color-pink-soft: rgba(213, 138, 166, 0.06);
+  --color-border: rgba(213, 138, 166, 0.18);
+
+  --font-global: Futura, "Futura PT", "Trebuchet MS", Arial, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-global);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}

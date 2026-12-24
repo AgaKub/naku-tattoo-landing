@@ -1,0 +1,26 @@
+﻿---
+import "../styles/global.css";
+import { routes } from "../data/routes.js";
+
+const { lang, title, routeKey } = Astro.props;
+const otherLang = lang === "pl" ? "en" : "pl";
+const alternate = routes[routeKey][otherLang];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title}</title>
+  </head>
+  <body>
+    <nav aria-label={lang === "pl" ? "Wybór języka" : "Language"}>
+      <a href={alternate} lang={otherLang} hreflang={otherLang}>
+        {otherLang === "en" ? "English" : "Polski"}
+      </a>
+    </nav>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
