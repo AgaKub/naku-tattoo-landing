@@ -1919,3 +1919,26 @@ One step at a time.
 - Commit and push: PASS. Implementation SHA: db7f7274b9889a01d598f9a3266a024cad3dd530. LOCAL = GIT, CLEAN before this documentation update.
 - PUBLIC LIVE remains BLOCKED and unchanged.
 - Next proposed implementation: C1.4 - About.
+
+---
+
+## 2026-12-26 - NAKU TATTOO C1.4 - Shared Home About
+
+- Branch: feature/astro-clean-build
+- Base SHA: becf95f2e1087d1eb9aa734ab02d0e1cad9aee02
+- Implementation SHA: e9fd5a4431fd06bb0d084f7982c8fcc7028f3f45
+- Shared About.astro component integrated into PL/EN Home pages.
+- Approved bilingual content and photos reused from NAKU SHOP.
+- Responsive layout based on the NAKU SHOP About design.
+- Images optimized using existing Sharp 0.35.6.
+- WebP: 840 x 1120 px, 226726 bytes total, 40.2% reduction.
+- Lazy loading, async decoding and explicit image dimensions.
+- No new dependencies or client-side JavaScript.
+- Static build: PASS, 3 pages, 594 ms.
+- Desktop PL/EN and mobile EN (393 px): visual PASS.
+- Local mobile metrics, no throttling: LCP 0.11 s, CLS 0, INP 0 ms.
+- Production performance remains unverified.
+- Owner acceptance: APPROVED.
+- Implementation commit and push: PASS. LOCAL = GIT, CLEAN before this documentation update.
+- PUBLIC LIVE remains BLOCKED and unchanged.
+- Next proposed step: C1 completion review against Master Roadmap.
