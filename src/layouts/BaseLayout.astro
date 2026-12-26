@@ -1,5 +1,6 @@
 ﻿---
 import "../styles/global.css";
+import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 
 const { lang, title, routeKey } = Astro.props;
@@ -16,5 +17,6 @@ const { lang, title, routeKey } = Astro.props;
     <main>
       <slot />
     </main>
+    <Footer lang={lang} />
   </body>
 </html>

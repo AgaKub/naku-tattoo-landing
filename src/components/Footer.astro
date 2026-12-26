@@ -1,0 +1,72 @@
+---
+const { lang } = Astro.props;
+const pl = lang === "pl";
+---
+
+<footer>
+  <section>
+    <h2>{pl ? "Kontakt" : "Contact"}</h2>
+    <ul>
+      <li>hello@nakutattoo.com</li>
+      <li><a href="https://www.instagram.com/naku.tattoo">Instagram</a></li>
+      <li><a href="https://ig.me/m/naku.tattoo">Instagram DM</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>{pl ? "Informacje" : "Information"}</h2>
+    <ul>
+      <li>FAQ</li>
+      <li>{pl ? "Pielęgnacja tatuażu" : "Aftercare"}</li>
+      <li>{pl ? "Zasady rezerwacji" : "Booking Rules"}</li>
+    </ul>
+  </section>
+  <section>
+    <h2>{pl ? "Informacje prawne" : "Legal"}</h2>
+    <ul>
+      <li>{pl ? "Polityka prywatności" : "Privacy Policy"}</li>
+      <li>{pl ? "Ustawienia plików cookie" : "Cookie Settings"}</li>
+    </ul>
+  </section>
+  <small>
+    © {new Date().getFullYear()} <span lang="en">NAKU TATTOO by Nadia Kubczak</span>
+    · <a href="https://nadiakubczak.com">nadiakubczak.com</a>
+  </small>
+</footer>
+
+<style>
+  footer {
+    display: grid;
+    gap: 2rem;
+    padding: 2rem 1rem;
+    background: var(--color-green);
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+
+  small {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 44rem) {
+    footer {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
