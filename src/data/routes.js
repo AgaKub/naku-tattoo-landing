@@ -3,4 +3,8 @@ export const routes = {
     pl: "/pl/",
     en: "/en/",
   },
+  designs: {
+    pl: "/pl/designs/",
+    en: "/en/designs/",
+  },
 };

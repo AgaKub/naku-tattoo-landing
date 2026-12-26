@@ -1,0 +1,18 @@
+---
+const { lang } = Astro.props;
+const pl = lang === "pl";
+---
+
+<h1>{pl ? "Wzory tatuaży" : "Tattoo Designs"}</h1>
+
+<section id="flash" aria-labelledby="flash-title">
+  <h2 id="flash-title">{pl ? "Gotowe wzory" : "Flash Designs"}</h2>
+</section>
+
+<section id="custom" aria-labelledby="custom-title">
+  <h2 id="custom-title">{pl ? "Projekty indywidualne" : "Custom Designs"}</h2>
+</section>
+
+<section id="portfolio" aria-labelledby="portfolio-title">
+  <h2 id="portfolio-title">Portfolio</h2>
+</section>
