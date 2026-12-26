@@ -1916,6 +1916,6 @@ One step at a time.
 - CTA placeholders intentionally inactive.
 - Final branding, typography and favicon remain pending.
 - Full performance audit deferred to Q3, LIVE verification to R2.
-- Implementation verified locally. Commit and push pending.
+- Commit and push: PASS. Implementation SHA: db7f7274b9889a01d598f9a3266a024cad3dd530. LOCAL = GIT, CLEAN before this documentation update.
 - PUBLIC LIVE remains BLOCKED and unchanged.
 - Next proposed implementation: C1.4 - About.
