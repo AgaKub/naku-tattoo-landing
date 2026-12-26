@@ -7,15 +7,15 @@ Last updated: 2026-12-26
 Development continues on **feature/astro-clean-build** using Astro to generate static PL/EN pages from a shared layout.
 
 - **F1–F3** completed.
-- **C1 Core Website** in progress. C1.1 Shared Header and C1.2 Shared Footer are complete locally and pushed to GitHub. C1.3 Shared Home Hero and C1.4 Shared Home About are complete locally and pushed to GitHub. See the [checkpoint log](checkpoints.md) for commits and test results.
+- **C1 Core Website:** Implementation DONE (C1.1-C1.4), Functional Acceptance PENDING. Owner approved. See the [checkpoint log](checkpoints.md).
 - **PUBLIC LIVE remains BLOCKED.** This work left LIVE unchanged. Existing release gates and security risks remain open.
-- **Next proposed implementation** is C1 completion review against Master Roadmap.
+- **Next proposed implementation:** C2 - Designs.
 
 ### Pending work
 
 - Finalize Nadia’s logo, favicon and typography. The confirmed 404 for favicon.ico did not block C1.2.
 - Configure Zoho Mail before activating [hello@nakutattoo.com](mailto:hello@nakutattoo.com).
-- Activate placeholder links in subsequent stages.
+- Complete C1 functional acceptance after C2 (Designs), C3 (Booking), C4 (FAQ and Aftercare), S2 (Privacy and Cookie Settings), and email activation. Verify contact links and navigation.
 
 ---
 
