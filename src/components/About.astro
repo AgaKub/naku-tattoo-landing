@@ -1,0 +1,99 @@
+﻿---
+const { lang } = Astro.props;
+const polish = lang === "pl";
+---
+
+<section aria-labelledby="about-heading">
+  <div class="bio">
+    <h2 id="about-heading">{polish ? "Cześć!" : "Hi!"}</h2>
+
+    {polish ? (
+      <>
+        <p>Nazywam się Nadia Kubczak, jestem ilustratorką i tatuatorką.</p>
+        <p>W 2016 roku ukończyłam architekturę na Politechnice Poznańskiej i przeprowadziłam się do Warszawy, gdzie mieszkam do dzisiaj.</p>
+        <p>W swojej twórczości czerpię inspiracje przede wszystkim z natury, zwierząt i otaczającego mnie świata. Lubię organiczne formy, wyraziste kolory, delikatne detale i odrobinę magii.</p>
+        <p>Od lat w pracy towarzyszy mi moja psia asystentka Zuri, którą adoptowałam w 2014 roku, i od tamtej pory jesteśmy nierozłączne. W wolnym czasie najchętniej gram w gry, jeżdżę moim autkiem, maluję i czytam książki.</p>
+      </>
+    ) : (
+      <>
+        <p>My name is Nadia Kubczak, and I'm an illustrator and tattoo artist.</p>
+        <p>In 2016, I graduated in architecture from Poznań University of Technology and moved to Warsaw, where I still live today.</p>
+        <p>My work is inspired mainly by nature, animals and the world around me. I love organic shapes, bold colours, delicate details and a little bit of magic.</p>
+        <p>For years, I've been accompanied at work by my canine assistant, Zuri. I adopted her in 2014, and we've been inseparable ever since. In my free time, I enjoy playing video games, going for drives in my car, painting and reading books.</p>
+      </>
+    )}
+  </div>
+
+  <div class="photos">
+    <img
+      src="/images/nadia-kubczak.webp"
+      alt={polish ? "Portret Nadii Kubczak wśród ilustracji" : "Portrait of Nadia Kubczak surrounded by illustrations"}
+      width="840"
+      height="1120"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      src="/images/nadia-i-zuri.webp"
+      alt={polish ? "Nadia Kubczak z Zuri na tle błękitnego nieba" : "Nadia Kubczak and Zuri against a blue sky"}
+      width="840"
+      height="1120"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+</section>
+
+<style>
+  section {
+    width: min(100%, 960px);
+    margin-inline: auto;
+    padding: 3rem clamp(1rem, 4vw, 2rem);
+    line-height: 1.7;
+  }
+
+  .bio {
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  h2 {
+    margin: 0 0 0.75em;
+    font-size: clamp(2.4rem, 4.5vw, 3.15rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 0.75em;
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.75rem, 3vw, 1.5rem);
+    max-width: 620px;
+    margin: 1.5rem auto 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 600px) {
+    .photos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    img {
+      max-width: 420px;
+      margin-inline: auto;
+    }
+  }
+</style>

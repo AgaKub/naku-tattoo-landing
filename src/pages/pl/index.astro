@@ -1,4 +1,5 @@
 ---
+import About from "../../components/About.astro";
 import Hero from "../../components/Hero.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -6,4 +7,5 @@ const lang = "pl";
 ---
 <BaseLayout lang={lang} title="NAKU TATTOO — Małe tatuaże" routeKey="home">
   <Hero lang={lang} />
+  <About lang={lang} />
 </BaseLayout>
