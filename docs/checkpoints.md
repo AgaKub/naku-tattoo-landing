@@ -1958,3 +1958,24 @@ One step at a time.
 - No application code, configuration or dependencies changed.
 - PUBLIC LIVE remains BLOCKED and unchanged.
 - Next implementation: C2 - Designs.
+
+---
+
+## 2026-12-26 - NAKU TATTOO C2.1 - Shared Designs Skeleton
+
+- Branch: feature/astro-clean-build
+- Implementation SHA: 5e56b6841c1184423df69e0ce98d8281b4c7ce28
+- Shared Designs component and PL/EN routes added.
+- Approved structure: Flash Designs, Custom Designs and Portfolio.
+- Flash collections: Simple, Floral and Fantasy (Dragons subcollection).
+- Eight existing design IDs identified for reuse.
+- Prices and availability require Nadia's confirmation.
+- Static build: PASS, 5 pages, 419 ms.
+- Desktop PL/EN preview and language switch in both directions: PASS.
+- HTML output: PL 4177 B, EN 4106 B.
+- No separate JavaScript files or new dependencies.
+- Full visual, mobile and performance acceptance deferred until content is implemented.
+- Owner acceptance of skeleton: APPROVED.
+- Implementation commit and push: PASS. LOCAL = GIT, CLEAN before this documentation update.
+- PUBLIC LIVE remains BLOCKED and unchanged.
+- Next implementation: C2.2 - Flash Catalogue.

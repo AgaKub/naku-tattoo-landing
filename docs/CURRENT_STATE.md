@@ -9,7 +9,8 @@ Development continues on **feature/astro-clean-build** using Astro to generate s
 - **F1–F3** completed.
 - **C1 Core Website:** Implementation DONE (C1.1-C1.4), Functional Acceptance PENDING. Owner approved. See the [checkpoint log](checkpoints.md).
 - **PUBLIC LIVE remains BLOCKED.** This work left LIVE unchanged. Existing release gates and security risks remain open.
-- **Next proposed implementation:** C2 - Designs.
+- **C2 Designs:** in progress. C2.1 shared PL/EN skeleton completed and pushed.
+- **Next proposed implementation:** C2.2 - Flash Catalogue.
 
 ### Pending work
 
