@@ -7,9 +7,9 @@ Last updated: 2026-12-26
 Development continues on **feature/astro-clean-build** using Astro to generate static PL/EN pages from a shared layout.
 
 - **F1–F3** completed.
-- **C1 Core Website** in progress. C1.1 Shared Header and C1.2 Shared Footer are complete locally and pushed to GitHub. See the [checkpoint log](checkpoints.md) for commits and test results.
+- **C1 Core Website** in progress. C1.1 Shared Header and C1.2 Shared Footer are complete locally and pushed to GitHub. C1.3 Shared Home Hero is implemented and verified locally; commit and push are pending. See the [checkpoint log](checkpoints.md) for commits and test results.
 - **PUBLIC LIVE remains BLOCKED.** This work left LIVE unchanged. Existing release gates and security risks remain open.
-- **Next proposed implementation** is Home / Hero, followed by About.
+- **Next proposed implementation** is C1.4 - About.
 
 ### Pending work
 
@@ -186,6 +186,7 @@ Before continuing in a new chat:
 3. Confirm the active step.
 4. Do not switch to backlog ideas unless explicitly chosen.
 5. One step at a time.
+6. Use two terminals: PREVIEW for the persistent local server and WORKSPACE for Git, builds and PowerShell commands.
 
 
 ## Website navigation direction

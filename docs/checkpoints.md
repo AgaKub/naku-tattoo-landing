@@ -1894,3 +1894,28 @@ One step at a time.
 - LOCAL = GIT, CLEAN before the documentation update.
 - PUBLIC LIVE remained BLOCKED and unchanged.
 - See [pending work](CURRENT_STATE.md#pending-work) for follow-up items.
+
+---
+
+## 2026-12-26 - NAKU TATTOO C1.3 - Shared Home Hero
+
+- Branch: feature/astro-clean-build
+- Base SHA: 7ba31e4941c910397863c6fd071aac14e94d6420
+- Shared responsive Hero component integrated into PL/EN Home pages.
+- Original Nadia artwork preserved.
+- Image optimization: PNG 660,299 B to WebP 149,082 B (77.4% reduction).
+- Optimized dimensions: 960 x 1280 px.
+- Build: PASS, 3 static pages.
+- Visual checks: PASS on desktop PL and mobile PL/EN at 393px.
+- Initial mobile clipping resolved by resetting emulator zoom. No CSS fix required.
+- PL to EN language switch: PASS.
+- Local mobile EN performance: LCP 91.5 ms, CLS 0, first-party transfer 151 KB.
+- No CPU or network throttling. Production performance not measured.
+- No new dependencies or client-side JavaScript.
+- Header, Footer and BaseLayout unchanged.
+- CTA placeholders intentionally inactive.
+- Final branding, typography and favicon remain pending.
+- Full performance audit deferred to Q3, LIVE verification to R2.
+- Implementation verified locally. Commit and push pending.
+- PUBLIC LIVE remains BLOCKED and unchanged.
+- Next proposed implementation: C1.4 - About.

@@ -1,0 +1,94 @@
+---
+const { lang } = Astro.props;
+const polish = lang === "pl";
+---
+
+<section>
+  <img
+    src="/images/design-01.webp"
+    alt={polish ? "Smok wśród gwiazd" : "Dragon among stars"}
+    width="960"
+    height="1280"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div>
+    <h1>
+      {polish ? "Małe tatuaże." : "Little tattoos."}
+      <br />
+      {polish ? "Wielkie historie." : "Big stories."}
+    </h1>
+    <ul lang="en">
+      <li>DESIGNS</li>
+      <li>BOOKING</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    align-items: center;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: 1rem 1.5rem 3rem;
+    text-align: center;
+  }
+
+  img {
+    width: min(100%, 16rem);
+    height: auto;
+    justify-self: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 9vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-weight: bold;
+  }
+
+  li {
+    padding: 0.875rem 1.25rem;
+    border: 2px solid currentColor;
+    border-radius: 2rem;
+  }
+
+  li:first-child {
+    background: var(--color-green);
+    border-color: var(--color-green);
+  }
+
+  @media (min-width: 44rem) {
+    section {
+      grid-template-columns: 3fr 2fr;
+      padding: 2rem 5%;
+      text-align: left;
+    }
+
+    img {
+      grid-area: 1 / 2;
+      width: min(100%, 28rem);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5.8vw, 4.5rem);
+    }
+
+    ul {
+      justify-content: start;
+    }
+  }
+</style>

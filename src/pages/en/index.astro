@@ -1,7 +1,9 @@
-﻿---
-import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
-<BaseLayout lang="en" title="NAKU TATTOO - Test EN" routeKey="home">
-  <h1>NAKU TATTOO</h1>
-  <p>English language version.</p>
+import Hero from "../../components/Hero.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const lang = "en";
+---
+<BaseLayout lang={lang} title="NAKU TATTOO — Little tattoos" routeKey="home">
+  <Hero lang={lang} />
 </BaseLayout>
