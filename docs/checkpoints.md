@@ -1870,3 +1870,27 @@ One step at a time.
 - PUBLIC LIVE: unchanged, BLOCKED.
 - Next implementation stage: C1, after documentation acceptance.
 
+---
+
+## 2026-12-24 — NAKU TATTOO C1.1 — Shared Header
+
+- SHA: 9496e23a9c96f21b3308afce0bf2a787c8e26563
+- Added a responsive shared PL/EN header with a language switch.
+- Build, local preview and keyboard focus: PASS.
+- Commit and push: PASS.
+
+---
+
+## 2026-12-26 — NAKU TATTOO C1.2 — Shared Footer
+
+- SHA: 3689e6150c3748c4c275a0719ad2ea1c44da0eae
+- Added a shared PL/EN footer covering Contact, Information, Legal and Brand.
+- Reused existing design tokens. Added no dependencies or client-side JavaScript.
+- Build: PASS, 3 pages.
+- Visual checks: PASS on desktop (PL) and at 393px on mobile (PL and EN).
+- Keyboard focus and inactive placeholder handling: PASS.
+- Local test page only: LCP 90 ms, CLS 0. Production performance was not measured in this test.
+- Commit and push: PASS.
+- LOCAL = GIT, CLEAN before the documentation update.
+- PUBLIC LIVE remained BLOCKED and unchanged.
+- See [pending work](CURRENT_STATE.md#pending-work) for follow-up items.
